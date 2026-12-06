@@ -83,9 +83,10 @@
     cur.style.opacity = (ramp(t, .2, .28) * (1 - ramp(t, .7, .78))).toFixed(3);
     ok.style.transform = 'scale(' + (1 - press * .05).toFixed(3) + ')';
     ok.firstElementChild.setAttribute('fill', t > .58 ? '#B8661F' : '#1B1914');
-    var d = ease(ramp(t, .66, .8));
-    ask.style.opacity = (1 - d).toFixed(3); done.style.opacity = d.toFixed(3);
-    tf(done, 'translate(0 ' + ((1 - d) * 14).toFixed(1) + ')');
+    var askOut = ease(ramp(t, .62, .71));
+    var doneIn = ease(ramp(t, .73, .84));
+    ask.style.opacity = (1 - askOut).toFixed(3); done.style.opacity = doneIn.toFixed(3);
+    tf(done, 'translate(0 ' + ((1 - doneIn) * 14).toFixed(1) + ')');
   }
 
   /* cut 5: everything it did comes home, into one point of light */
