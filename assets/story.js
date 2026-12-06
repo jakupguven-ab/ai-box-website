@@ -109,7 +109,9 @@
       var dOut = ramp(p, T.notesOut[0], T.notesOut[1]);
       var d3 = ramp(p, T.notesIn[0] + 0.03, 0.97);
       var shown = p < 0.5 ? d : d3;
-      set(draft, '--in', ease(clamp(shown * 3) * (p < 0.5 ? 1 - dOut : 1)).toFixed(3));
+      var draftIn = ease(clamp(shown * 3) * (p < 0.5 ? 1 - dOut : 1));
+      set(draft, '--in', draftIn.toFixed(3));
+      stage.classList.toggle('has-draft', draftIn > 0.04);
       var n = Math.round(full.length * clamp(shown * 1.15));
       draftText.textContent = full.slice(0, n);
       draft.classList.toggle('typing', shown > 0 && shown < 0.87);
