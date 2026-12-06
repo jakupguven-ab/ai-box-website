@@ -29,4 +29,9 @@
 <url><loc>https://ai-box.se/priser/</loc></url>
 <url><loc>https://ai-box.se/om-oss/</loc></url>
 <url><loc>https://ai-box.se/kontakt/</loc></url>
+  <url><loc>https://ai-box.se/redovisning/</loc></url>
+  <url><loc>https://ai-box.se/tjanster/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ai-box.se/tjanster/"/><xhtml:link rel="alternate" hreflang="en" href="https://ai-box.se/en/services/"/></url>
+  <url><loc>https://ai-box.se/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ai-box.se/tjanster/"/><xhtml:link rel="alternate" hreflang="en" href="https://ai-box.se/en/services/"/></url>
 </urlset>

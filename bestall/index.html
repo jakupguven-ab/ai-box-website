@@ -2,35 +2,32 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beställ AI-Box</title>
-<meta name="description" content="Beställ AI-Box S eller M. Köp en gång från 49 000 kr exkl. moms, eller leasa i 12, 24 eller 36 månader. Installation i hela Sverige inom två veckor, betalning mot faktura.">
-<link rel="stylesheet" href="../assets/site.css?v=3">
-<link rel="stylesheet" href="../assets/light.css">
-<script>if (/[?&](tema=mork|theme=dark)/.test(location.search)) document.documentElement.setAttribute("data-theme", "dark");</script>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/aibox.css?v=17">
+<meta name="description" content="Beställ AI-Box S eller M. Köp en gång, 49 000 kr eller 89 000 kr exkl. moms, eller börja med en pilot i 60 dagar från 4 900 kr. Installation i hela Sverige inom två veckor, betalning mot faktura.">
 <link rel="canonical" href="https://ai-box.se/bestall/">
 <link rel="alternate" hreflang="sv" href="https://ai-box.se/bestall/">
 <link rel="alternate" hreflang="en" href="https://ai-box.se/en/order/">
+<script src="/assets/work.js?v=11" defer></script>
 </head>
 <body>
-
+<a class="skip" href="#main">Hoppa till innehållet</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="AI-Box, startsidan">AI-<span>Box</span></a>
-    <nav class="nav" id="nav" aria-label="Huvudmeny"><a href="/produkt/">Produkt</a><a href="/box-eller-moln/">Box eller moln</a><a href="/priser/">Priser och pilot</a><a href="/fragor/">Frågor</a><a href="/om-oss/">Om oss</a><a href="/kontakt/">Kontakt</a></nav>
-    <div class="acts">
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Meny</button>
-      <a class="lang" href="../en/order/" hreflang="en" lang="en" title="In English">EN</a>
-      <a class="btn primary" href="../prova/">Prova</a>
-    </div>
+    <a class="logo" href="/" aria-label="AI-Box, startsidan">AI-<i>Box</i></a>
+    <nav class="nav" aria-label="Huvudmeny"><a href="/produkt/">Produkt</a><a href="/box-eller-moln/">Box eller moln</a><a href="/priser/">Priser och pilot</a><a href="/fragor/">Frågor</a><a href="/om-oss/">Om oss</a><a href="/kontakt/">Kontakt</a></nav>
+    <a class="lang" href="/en/order/" hreflang="en" lang="en" title="In English">EN</a>
+    <a class="btn" href="/kontakt/">Boka en visning</a>
+    <button class="menu-b" type="button" aria-label="Meny" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
-
 <main class="wrap page" id="main">
-  <p class="kicker">Beställning</p>
+  <p class="eyebrow">Beställning</p>
   <h1>Beställ <em>AI-Box.</em></h1>
-  <p class="lead">Välj box, köp eller leasing, och fyll i uppgifterna om er verksamhet. Vi bekräftar pris och installationsdag
+  <p class="lede">Välj box, köp eller pilot, och fyll i uppgifterna om er verksamhet. Vi bekräftar pris och installationsdag
     innan något är bindande.</p>
 
   <div class="order">
@@ -47,12 +44,11 @@
       </fieldset>
 
       <fieldset>
-        <legend>2. Köpa eller leasa</legend>
+        <legend>2. Köp eller pilot</legend>
         <label class="choice"><input type="radio" name="satt" value="Köp" checked>
-          <span><b>Köpa</b><small>Engångspris, ni äger boxen. Billigast räknat över tre år.</small></span></label>
-        <label class="choice"><input type="radio" name="satt" value="Leasa">
-          <span><b>Leasa</b><small>I 12, 24 eller 36 månader. Lika privat som en köpt box: vi kommer inte åt den eller era uppgifter. När leasingtiden är slut kan ni förlänga, börja en ny leasing eller skicka tillbaka boxen; disken raderas då på plats inför er.</small></span></label>
-        <label class="short" id="tid-l">Leasingtid<select name="tid"><option value="36" selected>36 månader</option><option value="24">24 månader</option><option value="12">12 månader</option></select></label>
+          <span><b>Köp</b><small>Engångspris, ni äger boxen. AI-Box S 49 000 kr, AI-Box M 89 000 kr exkl. moms.</small></span></label>
+        <label class="choice"><input type="radio" name="satt" value="Pilot 60 dagar">
+          <span><b>Pilot 60 dagar</b><small>AI-Box S 4 900 kr, AI-Box M 9 500 kr exkl. moms. Köper ni boxen efteråt avräknas pilotavgiften till 100 %. Slutar ni hämtar vi boxen.</small></span></label>
       </fieldset>
 
       <fieldset>
@@ -68,10 +64,10 @@
 
       <fieldset>
         <legend>4. Installation</legend>
-        <p class="hint">Vi kör ut boxen, kopplar in den och visar personalen i en timme, var ni än finns i Sverige.</p>
+        <p class="hint">Vi kör ut boxen, kopplar in den och visar personalen hur den används, var ni än finns i Sverige.</p>
         <div class="fields">
           <label>Installationsadress<input type="text" name="adress" autocomplete="street-address" required></label>
-          <label><span>Önskad vecka <span class="opt">(valfritt)</span></span><input type="text" name="vecka" placeholder="t.ex. vecka 48"></label>
+          <label><span>Önskad vecka <span class="opt">(valfritt)</span></span><input type="text" name="vecka" placeholder="t.ex. vecka 2"></label>
         </div>
         <label><span>Något vi bör veta? <span class="opt">(valfritt)</span></span>
           <textarea name="ovrigt" placeholder="T.ex. vad ni vill använda den till, eller vilka system den ska kopplas till"></textarea></label>
@@ -79,8 +75,8 @@
 
       <div class="send">
         <label class="check"><input type="checkbox" name="ok" required>
-          <span>Jag beställer för verksamhetens räkning. Så behandlar vi uppgifterna: <a href="../integritet/">integritet</a>.</span></label>
-        <button class="btn primary" type="submit">Skicka beställningen <span class="arr" aria-hidden="true">→</span></button>
+          <span>Jag beställer för verksamhetens räkning. Så behandlar vi uppgifterna: <a href="/integritet/">integritet</a>.</span></label>
+        <button class="btn" type="submit">Skicka beställningen <span class="ar" aria-hidden="true">→</span></button>
         <p id="msg" class="msg" role="status"></p>
         <p class="fine">Beställningen skickas som ett mejl från ert eget e-postprogram till info@ai-box.se. Vi svarar med en
           bekräftelse med pris, villkor och installationsdag. Först när ni har godkänt den är beställningen bindande.</p>
@@ -98,60 +94,49 @@
       <p class="small" id="s-not">Engångspris exkl. moms. Ni äger boxen.</p>
       <ul>
         <li>Installation och genomgång i hela Sverige</li>
-        <li>Löpande uppdateringar som gör boxen snabbare och bättre</li>
-        <li>Tre års garanti</li>
         <li>Faktura, 10 dagar netto</li>
         <li>För företag och offentliga verksamheter</li>
       </ul>
-      <p class="small">Vill ni prova först? <a href="../prova/">Prova den</a>.</p>
+      <p class="small">Tre års hårdvarugaranti (reparation eller utbyte, normalt 5–10 arbetsdagar) samt löpande modell- och programuppdateringar tills vidare. E-postsupport vardagar ingår.</p>
+      <p class="small">Vill ni prova först? <a href="/prova/">Chatta med en riktig box</a>.</p>
     </aside>
   </div>
 </main>
-
-<footer class="site">
+<footer class="foot">
   <div class="wrap">
-    <div class="who">
-      <b>Jakup Güven AB</b>
-      <span>Nordenskiöldsgatan 8, Malmö</span>
-      <span>Org.nr 559582-8921 · Momsreg.nr SE559582892101</span>
-      <span><a href="mailto:info@ai-box.se">info@ai-box.se</a></span>
-      <span><a href="../integritet/">Integritetspolicy</a> · <a href="https://jakupguven.se/privacy/">Appens integritetspolicy</a></span>
+    <div>
+      <b>AI-<i>Box</i></b>
+      AI-Box säljs och installeras av Jakup Güven AB.<br>
+      Nordenskiöldsgatan 8, Malmö<br>
+      <a href="mailto:info@ai-box.se">info@ai-box.se</a><br>
+      Org.nr 559582-8921 · Momsreg.nr SE559582892101
     </div>
-    <nav aria-label="Sidfot">
-      <a href="../hastighet/">Hastighet</a><a href="../#priser">Priser</a><a href="../fragor/">Frågor</a><a href="../fragor/#dataskydd">Dataskydd</a><a href="../fragor/#om">Om oss</a><a href="../bestall/">Beställ</a>
-    </nav>
+    <nav aria-label="Sidfot"><a href="/produkt/">Produkt</a><a href="/box-eller-moln/">Box eller moln</a><a href="/priser/">Priser och pilot</a><a href="/tjanster/">Tjänster och garanti</a><a href="/fragor/">Frågor</a><a href="/om-oss/">Om oss</a><a href="/kontakt/">Kontakt</a></nav>
+    <nav aria-label="Branscher"><a href="/redovisning/">För redovisningsbyråer</a><a href="/revision/">För revisionsbyråer</a><a href="/advokat/">För advokatbyråer</a><a href="/patent/">För patentbyråer</a><a href="/prova/">Prova en riktig box</a><a href="/integritet/">Integritetspolicy</a><a href="/en/" lang="en">In English</a></nav>
   </div>
 </footer>
-
 <script>
 (function () {
-  var PRICE = { "AI-Box S": { kop: 49000, lease: { 36: 1950, 24: 2600, 12: 4700 } }, "AI-Box M": { kop: 89000, lease: { 36: 3500, 24: 4700, 12: 8500 } } };
+  var PRICE = { "AI-Box S": { kop: 49000, pilot: 4900 }, "AI-Box M": { kop: 89000, pilot: 9500 } };
   var f = document.getElementById("order"), msg = document.getElementById("msg");
   function val(n) { var e = f.elements[n]; return e ? (e.value || "").trim() : ""; }
   function kr(n) { return n.toLocaleString("sv-SE") + " kr"; }
   function count() { var n = parseInt(val("antal"), 10); return n > 0 && n < 100 ? n : 1; }
-  function priceText() {
-    var p = PRICE[val("box")], n = count(), m = +val("tid") || 36;
-    return val("satt") === "Leasa"
-      ? kr(p.lease[m] * n) + "/mån i " + m + " mån (" + kr(p.lease[m] * n * m) + " totalt)"
-      : kr(p.kop * n);
-  }
+  function pilot() { return val("satt") === "Pilot 60 dagar"; }
+  function priceText() { var p = PRICE[val("box")], n = count(); return pilot() ? kr(p.pilot * n) + " för 60 dagar" : kr(p.kop * n); }
   function summary() {
-    var lease = val("satt") === "Leasa";
-    document.getElementById("tid-l").hidden = !lease;
     document.getElementById("s-box").textContent = val("box");
     document.getElementById("s-antal").textContent = count();
-    document.getElementById("s-pris-t").textContent = lease ? "Leasing" : "Pris";
+    document.getElementById("s-pris-t").textContent = pilot() ? "Pilotavgift" : "Pris";
     document.getElementById("s-pris").textContent = priceText();
-    document.getElementById("s-not").textContent = lease
-      ? "Exkl. moms. När leasingtiden är slut kan ni förlänga, börja en ny leasing eller skicka tillbaka boxen."
+    document.getElementById("s-not").textContent = pilot()
+      ? "Exkl. moms. Köper ni boxen efter piloten avräknas pilotavgiften till 100 % från priset (" + kr(PRICE[val("box")].kop * count()) + "). Slutar ni hämtar vi boxen."
       : "Engångspris exkl. moms. Ni äger boxen.";
   }
   f.addEventListener("input", summary); f.addEventListener("change", summary);
   var q = new URLSearchParams(location.search);
   if (q.get("box") === "m") f.elements.box.value = "AI-Box M";
-  if (q.get("satt") === "leasa" || q.get("satt") === "hyra") f.elements.satt.value = "Leasa";
-  if (["12", "24", "36"].indexOf(q.get("tid")) >= 0) f.elements.tid.value = q.get("tid");
+  if (q.get("satt") === "pilot") f.elements.satt.value = "Pilot 60 dagar";
   summary();
 
   f.addEventListener("submit", function (e) {
@@ -162,20 +147,19 @@
     if (!f.elements.ok.checked) { msg.className = "msg err"; msg.textContent = "Kryssa i att ni beställer för verksamhetens räkning."; return; }
     var lines = [
       "Beställning av AI-Box", "",
-      "Box: " + val("box"), "Antal: " + count(), "Köpa eller leasa: " + val("satt") + (val("satt") === "Leasa" ? ", " + val("tid") + " månader" : ""), "Pris exkl. moms: " + priceText(), "",
+      "Box: " + val("box"), "Antal: " + count(), "Köp eller pilot: " + val("satt"), "Pris exkl. moms: " + priceText(), "",
       "Företag: " + val("foretag"), "Org.nr: " + val("orgnr"), "Kontaktperson: " + val("kontakt"),
       "E-post för faktura: " + val("epost"), "Telefon: " + (val("telefon") || "-"), "",
       "Installationsadress: " + val("adress"), "Önskad vecka: " + (val("vecka") || "-"), "Övrigt: " + (val("ovrigt") || "-"), "",
       "Jag beställer för verksamhetens räkning."
     ];
-    location.href = "mailto:info@ai-box.se?subject=" + encodeURIComponent("Beställning: " + val("box") + " – " + val("foretag")) +
+    location.href = "mailto:info@ai-box.se?subject=" + encodeURIComponent("Beställning: " + val("box") + ", " + val("foretag")) +
       "&body=" + encodeURIComponent(lines.join("\n"));
     msg.className = "msg ok";
     msg.textContent = "Ert e-postprogram öppnas med beställningen ifylld. Skicka mejlet så hör vi av oss.";
   });
 })();
 </script>
-<script src="../assets/menu.js"></script>
 <script src="/assets/hit.js" defer></script>
 </body>
 </html>

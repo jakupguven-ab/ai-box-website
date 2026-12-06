@@ -4,25 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sidan finns inte – AI Box</title>
-<meta name="robots" content="noindex">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=3">
-<link rel="stylesheet" href="/assets/light.css">
-<script>if (/[?&](tema=mork|theme=dark)/.test(location.search)) document.documentElement.setAttribute("data-theme", "dark");</script>
+<link rel="preload" href="/assets/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/aibox.css?v=17">
+<script src="/assets/work.js?v=11" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Hoppa till innehållet</a>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="AI Box, till startsidan">AI <span>Box</span></a>
-    <div class="acts"><a class="btn primary" href="/prova/">Prova</a></div>
+    <a class="logo" href="/" aria-label="AI-Box, startsidan">AI-<i>Box</i></a>
+    <nav class="nav" aria-label="Huvudmeny"><a href="/produkt/">Produkt</a><a href="/box-eller-moln/">Box eller moln</a><a href="/priser/">Priser och pilot</a><a href="/fragor/">Frågor</a><a href="/om-oss/">Om oss</a><a href="/kontakt/">Kontakt</a></nav>
+    <a class="lang" href="/en/" hreflang="en" lang="en" title="In English">EN</a>
+    <a class="btn" href="/kontakt/">Boka en visning</a>
+    <button class="menu-b" type="button" aria-label="Meny" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
-<main class="wrap page" id="main">
-  <p class="kicker">404</p>
+<main id="main" class="wrap page">
+  <p class="eyebrow">404</p>
   <h1>Sidan <em>finns inte.</em></h1>
-  <p class="lead">Länken kan vara gammal eller felskriven. Börja på <a href="/">startsidan</a>, eller skriv till oss via
-    <a href="/#kontakt">kontaktformuläret</a>.</p>
-  <p class="lead muted" lang="en">This page does not exist. Go to the <a href="/en/">English home page</a>.</p>
+  <p class="lede">Länken kan vara gammal eller felskriven. Börja på <a href="/">startsidan</a>, eller skriv till oss via
+    <a href="/kontakt/">kontaktformuläret</a>.</p>
+  <p class="lede" lang="en">This page does not exist. Go to the <a href="/en/">English home page</a>.</p>
+  <div class="acts" style="margin-top:28px"><a class="btn" href="/">Till startsidan <span class="ar">→</span></a><a class="btn ghost" href="/priser/">Se priser</a></div>
 </main>
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <b>AI-<i>Box</i></b>
+      AI-Box säljs och installeras av Jakup Güven AB.<br>
+      Nordenskiöldsgatan 8, Malmö<br>
+      <a href="mailto:info@ai-box.se">info@ai-box.se</a><br>
+      Org.nr 559582-8921 · Momsreg.nr SE559582892101
+    </div>
+    <nav aria-label="Sidfot"><a href="/produkt/">Produkt</a><a href="/box-eller-moln/">Box eller moln</a><a href="/priser/">Priser och pilot</a><a href="/tjanster/">Tjänster och garanti</a><a href="/fragor/">Frågor</a><a href="/om-oss/">Om oss</a><a href="/kontakt/">Kontakt</a></nav>
+    <nav aria-label="Branscher"><a href="/redovisning/">För redovisningsbyråer</a><a href="/revision/">För revisionsbyråer</a><a href="/advokat/">För advokatbyråer</a><a href="/patent/">För patentbyråer</a><a href="/prova/">Prova en riktig box</a><a href="/integritet/">Integritetspolicy</a><a href="/en/" lang="en">In English</a></nav>
+  </div>
+</footer>
+<script>if (/[?&](tema=mork|theme=dark)/.test(location.search)) document.documentElement.setAttribute("data-theme", "dark");</script>
+<script src="/assets/hit.js" defer></script>
 </body>
 </html>

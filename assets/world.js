@@ -37,11 +37,11 @@
     [6.05, { hp: 5, zm: 1.25, back: 0 }],
     [6.75, { back: 1, zm: 2.4, tp: .8 }],
     [7.05, { zm: 5, dark: .95 }],
-    [7.45, { z: 0, plan: 0, zm: 5, h0: .5, rk: 4, dark: .62, sun: .2, off: 0, dof: 1, mini: 1 }],
+    [7.45, { z: 0, plan: 0, zm: 5, h0: .5, rk: 4, dark: .72, sun: .2, off: 0, dof: 1, mini: 1 }],
     [7.85, { off: 1, mini: 0, doc: 1, red: 1, hl: 0 }],
     [8.1, { red: 1 }],
-    [8.6, { red: 0, hl: 1, dark: .45, sun: .4 }],
-    [8.95, { mini: 0 }],
+    [8.55, { red: 0, hl: 1, sun: .3 }],
+    [8.95, { mini: 0, dark: .42, sun: .4 }],
     [9.25, { mini: 1, trip: 0 }],
     [9.75, { trip: 1 }],
     [10.15, { trip: 2, dark: .25, sun: .6 }],
@@ -52,6 +52,22 @@
   ];
   var DEF = { tp: .8, h0: .27, rk: 2.8, z: 0, dark: 0, plan: 0, zm: 2.7, fy: .34, lat: 55.6, lon: 13, fol: 0, hp: 0, back: 0, doc: 0, red: 0, hl: 0, mini: 0, dof: 0, off: 0, trip: 0, sun: 0 };
   (function fill() { var cur = {}; for (var k in DEF) cur[k] = DEF[k]; K.forEach(function (kf) { for (var k in cur) if (!(k in kf[1])) kf[1][k] = cur[k]; cur = kf[1]; }); })();
+  /* pacing: the scroll runs faster through the stretches with no words on screen (the zoom out to the planet, the
+     document shrinking into the question, the dive from space into the office, the last fade to paper), so the
+     same timeline needs ~1.2 screen heights less scroll. Each zone is [from, to, speed] on the timeline. */
+  var ZONES = [[.45, 1.05, 1.5], [2.45, 2.9, 1.6], [6.6, 7.4, 2.2], [10.9, 11.6, 2]];
+  function warp(y) {
+    var T = 0, s = 0;
+    for (var i = 0; i < ZONES.length; i++) {
+      var z = ZONES[i];
+      if (y - s <= z[0] - T) return T + (y - s);
+      s += z[0] - T; T = z[0];
+      var len = (z[1] - z[0]) / z[2];
+      if (y - s <= len) return z[0] + (y - s) * z[2];
+      s += len; T = z[1];
+    }
+    return T + (y - s);
+  }
   function at(Y) {
     if (Y <= K[0][0]) return K[0][1];
     for (var i = 0; i < K.length - 1; i++) {
@@ -233,7 +249,8 @@
     var step = function () { words.forEach(function (w, i) { w.parentNode.classList.toggle('on', i === wi); }); if (wi < last) { wi++; setTimeout(step, 1900); } };
     if (reduce) { wi = last; step(); } else setTimeout(step, 500);
   }
-  function cardSide(j, narrow) { return narrow ? (j % 2 ? 1 : -1) : [-1, 1, -1, -1, 1, 1][j]; }
+  /* on a phone the card goes on the side the question is heading (west, left), away from the route it leaves behind */
+  function cardSide(j, narrow) { return (narrow ? [1, 1, -1, -1, -1, -1] : [-1, 1, -1, -1, 1, 1])[j]; }
   var fmt = function (v) { return Math.round(v).toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'sv-SE'); };
 
   var w = 0, hh = 0, t0 = performance.now(), raf = 0, lastNow = 0, sY = -1, mx = .5, tx = .5, cam = null;
@@ -253,10 +270,11 @@
     var tail = secR.bottom < Hd - 1;
     if (sec.classList.contains('tail') !== tail) sec.classList.toggle('tail', tail);
     cv.style.visibility = visible && !tail ? 'visible' : 'hidden';
-    if (!visible) { sY = Yt; return; }
+    /* a jump past the section (an anchor link) must not leave the hero's fixed arc words behind */
+    if (!visible) { sY = Yt; if (arcSvg) arcSvg.style.opacity = 0; return; }
     var dt = Math.min(.1, (now - (lastNow || now)) / 1000); lastNow = now;
     if (sY < 0 || reduce) sY = Yt; else sY += (Yt - sY) * (1 - Math.exp(-dt * 7));
-    var Y = reduce ? (Yt < .6 ? 0 : 11.6) : sY, P = at(Y);
+    var Y = reduce ? (Yt < .6 ? 0 : 11.6) : warp(sY), P = at(Y);
     var s = reduce ? 3 : (now - t0) / 1000;
     mx += (tx - mx) * .04;
 
@@ -289,27 +307,31 @@
       var km = P.back > 0 ? CUM[NP - 1] + (CUM[NP - 1] - Q.km) : Q.km;
       kmb.textContent = fmt(km);
       var kx = qp.x * Hd, ky = (1 - qp.y) * Hd;
-      var cj = Math.min(NS - 1, Math.round(P.back > 0 ? NS - 1 : P.hp)), ks = cardSide(cj, narrow);
-      kmc.style.transform = 'translate(' + (kx - ks * 14).toFixed(1) + 'px,' + (ky + 30).toFixed(1) + 'px) translate(' + (ks > 0 ? '-100%' : '0') + ',0)';
       kmc.style.opacity = (sm(.05, .3, P.hp + P.back) * P.plan * sm(.6, .9, P.fol + P.back)).toFixed(3);
       bk.style.transform = 'translate(' + kx.toFixed(1) + 'px,' + (ky - 20).toFixed(1) + 'px) translate(-50%,-100%)';
       bk.style.opacity = (sm(0, .1, P.back) * (1 - sm(.85, 1, P.back)) * P.plan).toFixed(3);
     } else { kmc.style.opacity = 0; bk.style.opacity = 0; for (var jj = 0; jj < NS; jj++) NBUF[jj * 3 + 2] = 0; }
     /* the hop cards: the current stop in full, earlier ones as their town only */
+    var cw = cards.map(function (el) { return el.offsetWidth; }), edge = narrow ? 10 : 16;
     cards.forEach(function (el, j) {
       var x = NBUF[j * 3] * Hd, y = (1 - NBUF[j * 3 + 1]) * Hd, vis = NBUF[j * 3 + 2];
       var cur = P.back > 0 ? 0 : sm(j - .45, j - .05, P.hp + (j === 0 ? .5 : 0)) * (1 - sm(j + .55, j + .95, P.hp));
       if (j === NS - 1) cur = P.back > 0 ? 1 - sm(0, .25, P.back) : sm(j - .45, j - .05, P.hp);
       if (j === 0 && P.fol < .5) cur = 0;
       var side = cardSide(j, narrow);
+      /* no room on its side: the other side, if the card fits there */
+      if (side > 0 && x + 16 + cw[j] > Wd - edge && x - 16 - cw[j] >= edge) side = -1;
+      else if (side < 0 && x - 16 - cw[j] < edge && x + 16 + cw[j] <= Wd - edge) side = 1;
       el.classList.toggle('r', side > 0);
-      el.style.transform = 'translate(' + (x + side * 16).toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(' + (side > 0 ? '0' : '-100%') + ',-50%)';
+      var left = side > 0 ? x + 16 : x - 16 - cw[j];
+      left = clamp(left, edge, Math.max(edge, Wd - edge - cw[j]));
+      el.style.transform = 'translate(' + left.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(0,-50%)';
       el.style.setProperty('--cur', cur.toFixed(3));
       el.style.opacity = (vis * sm(.92, 1, P.plan) * cur).toFixed(3);
     });
 
     /* the lines, and the light/dark of the text */
-    var tk = sm(.46, .62, P.dark) * (1 - P.plan) + P.plan;
+    var tk = sm(.58, .66, P.dark) * (1 - P.plan) + P.plan;
     sec.style.setProperty('--dk', tk.toFixed(3));
     sec.style.setProperty('--tl', sm(11.0, 11.5, Y).toFixed(3));
     var act = null;

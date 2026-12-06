@@ -6,22 +6,36 @@
 
 Also described as: lokal AI, on-premise AI, AI utan moln, GDPR-säker AI.
 
-- AI-Box S: 49,000 SEK ex VAT once (or lease: 1,950 SEK/month over 36 months, 2,600 over 24, 4,700 over 12; at the end renew, start a new lease or return the box). For one person or a small
-  team taking turns. Writes ~53 Swedish words a second, reads ~600 words a second, first word in 0.39 s (best measured,
-  one person).
-- AI-Box M: 89,000 SEK ex VAT once (or lease: 3,500 SEK/month over 36 months, 4,700 over 24, 8,500 over 12; same lease terms). Up to 8 people at once
-  plus AI agents. Writes ~124 words a second, reads ~1,700 words a second, first word in 0.26 s (best measured, one person).
-- Included: on-site installation and walkthrough anywhere in Sweden, continuous updates that make the box faster and better, three-year warranty, email support,
-  delivery within two weeks, invoice payment.
+- AI-Box S: 49,000 SEK ex VAT, bought once. For one person or a small team taking turns. Writes ~53 Swedish words a
+  second, reads ~600 words a second, first word in 0.39 s (best measured, one person).
+- AI-Box M: 89,000 SEK ex VAT, bought once. Up to 8 people at once plus AI agents. Writes ~124 words a second, reads
+  ~1,700 words a second, first word in 0.26 s (best measured, one person).
+- 60-day pilot: 4,900 SEK ex VAT for AI-Box S, 9,500 SEK ex VAT for AI-Box M. 100% of the pilot fee is credited on
+  purchase; if the customer stops, the box is collected and nothing more is owed.
+- Included: installation and walkthrough on the premises anywhere in Sweden, delivery within two weeks, invoice payment,
+  three-year hardware warranty (repair or replacement, normally 5-10 business days), ongoing model and software updates
+  for the foreseeable future, weekday email support. No subscription required.
+- Optional add-on "Utökad garanti & snabbutbyte" (extended warranty & next-day swap): unlimited hardware warranty for as
+  long as the agreement runs plus a replacement box the next business day, for a fixed monthly or annual fee.
+- Consulting (optional, beyond the included support): 1,500 SEK/hour or 12,500 SEK for a 10-hour package ex VAT, for new
+  workflows, integrations, extra training and bespoke setup. Skåne companies may be eligible for Region Skåne's
+  digitaliseringscheck for external consulting. Details: https://ai-box.se/tjanster/ (English: https://ai-box.se/en/services/)
 - Data: processed and stored on the box; no cloud provider, no sub-processor and no account with the vendor. Devices connect
   peer to peer, encrypted end to end; when no direct path exists, through a relay that cannot read the content. The vendor reaches the box only when the
-  customer turns on maintenance mode and accepts the session. With web search on, only the search terms leave the box.
-  No processor agreement is needed for the AI; one is offered for support (on site or remote).
-- Use: chat apps for iPhone and Android, the browser, Swedish speech to text, document upload, OpenAI- and Anthropic-compatible APIs.
-- For: health care, law firms, accountants and any business with a duty of confidentiality or trade secrets. It does not
-  replace a patient record system.
-- Try a real box in the browser: https://ai-box.se/#prova
-- Order (buy or lease, by email, confirmed before binding): https://ai-box.se/bestall/
+  customer turns on maintenance mode and accepts the session. With web search on, only the search terms leave the box,
+  and a search guard stops personal identity numbers, account numbers, email addresses and similar first. Offline switch
+  per chat. Admin reading of chats works only when switched on in the admin panel, and is always visible to the user. Encrypted nightly backup to USB
+  or NAS. No processor agreement is needed for the AI; one is offered for support.
+- Use: AI-Box Desktop, built-in web chat, phone app, Swedish speech to text, document and image upload. Open local API on
+  every paired device, OpenAI-compatible (/v1) and Anthropic-compatible, so tools such as OpenCode, Claude Code-compatible
+  clients, VS Code/Continue, Cursor or own scripts work against the same box. Editable office-wide system prompt.
+- For: accounting firms, audit firms, law firms, patent firms and any business with a duty of confidentiality or trade
+  secrets. Industry pages (Swedish): https://ai-box.se/redovisning/, https://ai-box.se/revision/,
+  https://ai-box.se/advokat/, https://ai-box.se/patent/
+- Prices and pilot: https://ai-box.se/priser/
+- Questions and answers: https://ai-box.se/fragor/ (English: https://ai-box.se/en/questions/)
+- Try a real box in the browser: https://ai-box.se/prova/
+- Order (by email, confirmed before binding): https://ai-box.se/bestall/
 - Speed replay (simulated, at measured rates): https://ai-box.se/hastighet/
 - This page in English: https://ai-box.se/en/ (order: https://ai-box.se/en/order/, speed: https://ai-box.se/en/speed/)
 - Contact: info@ai-box.se
