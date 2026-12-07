@@ -89,7 +89,7 @@
   /* metal badge */
   var badgeMap = tex(512, 160, function (c, w, h) {
     var g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#d9dcdf'); g.addColorStop(0.5, '#9fa4aa'); g.addColorStop(1, '#c9ccd0'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#16181b'; c.font = '600 64px "Instrument Sans", Helvetica, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AI Box', w / 2, h / 2 + 2);
+    c.fillStyle = '#16181b'; c.font = '600 64px "Instrument Sans", Helvetica, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AI-Box', w / 2, h / 2 + 2);
   }, true);
   var metal = function () { return new T.MeshStandardMaterial({ color: 0xaab0b6, metalness: 1, roughness: 0.3 }); };
   var badge = new T.Mesh(new T.BoxGeometry(W * 0.42, 0.024, 0.004), [metal(), metal(), metal(), metal(), new T.MeshStandardMaterial({ map: badgeMap, metalness: 0.85, roughness: 0.28 }), metal()]);

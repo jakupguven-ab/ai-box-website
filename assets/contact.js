@@ -7,10 +7,10 @@
   var API = location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "http://localhost:8100" : "https://trial.ai-box.se";
   var T = en ? { fill: "Please fill in your name and a valid email address.", sending: "Sending…",
                  ok: "Thank you. We will reply within one working day.", busy: "Many requests right now. Please try again later.",
-                 fail: "It could not be sent from here. ", mail: "Send it as an email instead", subject: "AI Box: " }
+                 fail: "It could not be sent from here. ", mail: "Send it as an email instead", subject: "AI-Box: " }
              : { fill: "Fyll i namn och en giltig e-postadress.", sending: "Skickar…",
                  ok: "Tack! Vi svarar inom en arbetsdag.", busy: "Många förfrågningar just nu. Försök igen om en stund.",
-                 fail: "Det gick inte att skicka härifrån. ", mail: "Skicka det som mejl i stället", subject: "AI Box: " };
+                 fail: "Det gick inte att skicka härifrån. ", mail: "Skicka det som mejl i stället", subject: "AI-Box: " };
   var msg = document.getElementById("kontakt-msg");
   try { var q = new URLSearchParams(location.search).get("arende"); if (q && f.elements.topic.querySelector('option[value="' + q + '"]')) f.elements.topic.value = q; } catch (e) {}
   function say(text, kind, link) {

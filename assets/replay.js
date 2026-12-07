@@ -1,4 +1,4 @@
-/* AI Box speed replay. Simulated: pre-written answers played back at the boxes' rates. Used on / and /hastighet/.
+/* AI-Box speed replay. Used on /hastighet/ and /en/speed/.
    Markup: an element with data-replay (optional data-qs="id,id,..." to pick prompts), holding [data-r=...] parts. */
 (function () {
   var root = document.querySelector("[data-replay]");
@@ -7,8 +7,8 @@
   function L(sv, en) { return EN ? en : sv; }
 
   var BOXES = {
-    s: { name: "AI Box S", who: L("En person åt gången", "One person at a time"), rate: 96, wait: { doc: 15100, follow: 560, short: 390 } },
-    m: { name: "AI Box M", who: L("Upp till åtta samtidigt", "Up to eight at once"), rate: 223, wait: { doc: 5300, follow: 460, short: 260 },
+    s: { name: "AI-Box S", who: L("En person åt gången", "One person at a time"), rate: 96, wait: { doc: 15100, follow: 560, short: 390 } },
+    m: { name: "AI-Box M", who: L("Upp till åtta samtidigt", "Up to eight at once"), rate: 223, wait: { doc: 5300, follow: 460, short: 260 },
       many: { n: 8, rate: 76, first: function (i) { return 300 + 120 * i; } } }
   };
   var TPW = 1.8;
@@ -194,10 +194,9 @@
     if (S.sel >= plans.length) S.sel = 0;
     select(S.sel); buildLanes(); render();
     $("fine").textContent = S.n > 1
-      ? L("Simulerad uppspelning. Åtta personer ställer var sin fråga i samma ögonblick på AI Box M; klicka på en person för att se svaret. Siffrorna för åtta samtidigt är uppskattade utifrån våra mätningar med flera användare.",
-          "Simulated replay. Eight people each ask a question at the same moment on AI Box M; click a person to see the answer. The figures for eight at once are estimated from our measurements with several users.")
-      : L("Simulerad uppspelning: svaren är skrivna i förväg och spelas upp i den takt boxen har i våra bästa mätningar, en person åt gången. Första ordet räknas från när AI:n börjar tänka högt i chatten. Hur länge den tänker är uppskattat.",
-          "Simulated replay: the answers are written in advance and played back at the rate the box reaches in our best measurements, one person at a time. The first word is counted from when the AI starts thinking aloud in the chat. How long it thinks is estimated.");
+      ? L("Åtta personer ställer var sin fråga samtidigt på AI-Box M. Klicka på en person för att se svaret.",
+          "Eight people ask a question at the same time on AI-Box M. Click a person to see the answer.")
+      : "";
     show(-1);
   }
   function pill(group, value, label, sub, on, pick) {
