@@ -28,9 +28,9 @@ Also described as: lokal AI, on-premise AI, AI utan moln, GDPR-säker AI.
 - Use: AI-Box Desktop, built-in web chat, phone app, Swedish speech to text, reads any file (PDF, Word, Excel, CSV,
   images, scanned documents and more). Open local API on every paired device, OpenAI-compatible (/v1) and Anthropic-compatible, so tools such as OpenCode, Claude Code-compatible
   clients, VS Code/Continue, Cursor or own scripts work against the same box. Editable office-wide system prompt.
-- For: accounting firms, audit firms, law firms, patent firms and any business with a duty of confidentiality or trade
+- For: accounting firms, audit firms, legal teams and law firms, patent firms and any business with a duty of confidentiality or trade
   secrets. Industry pages (Swedish): https://ai-box.se/redovisning/, https://ai-box.se/revision/,
-  https://ai-box.se/advokat/, https://ai-box.se/patent/
+  https://ai-box.se/juridik/, https://ai-box.se/patent/
 - Prices and pilot: https://ai-box.se/priser/
 - Questions and answers: https://ai-box.se/fragor/ (English: https://ai-box.se/en/questions/)
 - Try a real box in the browser: https://ai-box.se/prova/
